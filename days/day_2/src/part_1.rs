@@ -1,26 +1,9 @@
-fn get_next(color: char) -> char {
-    match color {
-        'r' => 'o',
-        'o' => 'y',
-        'y' => 'g',
-        'g' => 'b',
-        'b' => 'v',
-        'v' => 'r',
-        _ => panic!("Not a valid color"),
-    }
-}
-
 pub fn process(input: &str) -> miette::Result<String> {
-    let mut current_pos = 'r';
-    let mut total = 0;
-    for waypoint in input.trim().chars() {
-        current_pos = get_next(current_pos);
-        total += 1;
-        while current_pos != waypoint {
-            current_pos = get_next(current_pos);
-            total += 1;
-        }
-    }
+    let mut waypoints = "roygbv".chars().cycle();
+    let _ = waypoints.next().unwrap();
+    let total = input.trim().chars().fold(0, |acc, waypoint| {
+        acc + waypoints.position(|w| w == waypoint).unwrap() + 1
+    });
 
     Ok(total.to_string())
 }
