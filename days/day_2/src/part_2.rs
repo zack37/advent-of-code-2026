@@ -27,7 +27,7 @@ pub fn process(input: &str) -> miette::Result<String> {
     let mut current_pos = 'r';
     let mut total = 0;
     let mut input: Vec<char> = input.trim().chars().collect();
-    input.sort_by(|a, b| get_distance_preference(*a).cmp(&get_distance_preference(*b)));
+    input.sort_by_key(|x| get_distance_preference(*x));
     for waypoint in input.into_iter() {
         current_pos = get_next(current_pos);
         total += 1;
