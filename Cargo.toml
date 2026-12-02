@@ -1,13 +1,14 @@
 [workspace]
-members = [
-    "days/*",
-]
 resolver = "3"
+members = [
+  "days/*",
+]
 
 [workspace.dependencies]
-miette = {version = "7.6.0", features=["fancy"]}
+miette = { version = "7.6.0", features = ["fancy"] }
+rstest = "0.29.1"
 tracing = "0.1.44"
-tracing-subscriber= "0.3.23"
+tracing-subscriber = "0.3.23"
 
 [workspace.lints.clippy]
 arithmetic_side_effects = "deny"
@@ -15,8 +16,10 @@ as_conversions = "deny"
 exit = "deny"
 expect_used = "deny"
 indexing_slicing = "deny"
+nursery = { level = "deny", priority = -1 }
 panic = "deny"
 panic_in_result_fn = "deny"
+pedantic = { level = "deny", priority = -1 }
 string_slice = "deny"
 todo = "deny"
 unchecked_time_subtraction = "deny"
@@ -24,18 +27,10 @@ unimplemented = "deny"
 unreachable = "deny"
 unwrap_used = "deny"
 
-[workspace.lints.clippy.nursery]
-level = "deny"
-priority = -1
-
-[workspace.lints.clippy.pedantic]
-level = "deny"
-priority = -1
-
 [profile.dev]
 debug = "line-tables-only"
 
 [profile.release]
 lto = true
-codegen-units = 1
 panic = "abort"
+codegen-units = 1

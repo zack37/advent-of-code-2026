@@ -11,42 +11,18 @@ pub fn process(input: &str) -> miette::Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rstest::rstest;
 
-    #[test]
-    fn handles_sample_input() -> miette::Result<()> {
-        let input = "obbvb";
+    #[rstest]
+    #[case("obbvb", "16")]
+    #[case("roygbv", "11")]
+    #[case("vbgyor", "30")]
+    #[case("vvvvvv", "35")]
+    fn handles_sample_input(#[case] input: &str, #[case] expected: &str) -> miette::Result<()> {
         let result = process(input)?;
 
-        assert_eq!("16", result);
+        assert_eq!(expected, result);
 
-        Ok(())
-    }
-
-    #[test]
-    fn example_2() -> miette::Result<()> {
-        let input = "roygbv";
-        let result = process(input)?;
-
-        assert_eq!("11", result);
-
-        Ok(())
-    }
-
-    #[test]
-    fn example_3() -> miette::Result<()> {
-        let input = "vbgyor";
-        let result = process(input)?;
-
-        assert_eq!("30", result);
-        Ok(())
-    }
-
-    #[test]
-    fn example_4() -> miette::Result<()> {
-        let input = "vvvvvv";
-        let result = process(input)?;
-
-        assert_eq!("35", result);
         Ok(())
     }
 }
