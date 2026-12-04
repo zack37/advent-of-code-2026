@@ -11,4 +11,4 @@ test day part="":
     cargo nextest run -p {{day}} {{part}}
 
 create day:
-    cargo generate --path ./daily_template --name {{day}} --destination ./days
+    cargo generate --path ./daily_template --name {{day}} --destination ./days --vcs none
